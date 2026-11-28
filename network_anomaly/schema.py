@@ -85,6 +85,8 @@ def validate_frame(data: pd.DataFrame, source_format="canonical") -> ValidatedFl
     aws = source_format == "aws" or {"srcaddr", "dstaddr", "start"}.issubset(frame.columns)
     if aws:
         frame = frame.rename(columns={"srcaddr": "src_ip", "dstaddr": "dst_ip", "srcport": "src_port", "dstport": "dst_port"})
+        if frame.columns.duplicated().any():
+            raise FlowValidationError("AWS field aliases conflict with canonical column names.")
         if "start" not in frame or "end" not in frame:
             raise FlowValidationError("AWS input requires start and end epoch-second fields.")
         start = pd.to_numeric(frame["start"], errors="coerce")

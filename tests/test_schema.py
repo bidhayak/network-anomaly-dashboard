@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from network_anomaly.schema import FlowValidationError, load_flows, validate_frame
+from network_anomaly.schema import MAX_BYTES, FlowValidationError, load_flows, validate_frame
 
 
 def row(**changes):
@@ -58,3 +58,22 @@ def test_bad_files_fail_clearly(raw):
 def test_duplicate_csv_headers_are_rejected_before_pandas_mangles_them():
     with pytest.raises(FlowValidationError, match="unique"):
         load_flows(b"timestamp,bytes,bytes\n2026-01-01,1,2\n")
+
+
+def test_oversized_input_is_rejected_before_decoding():
+    with pytest.raises(FlowValidationError, match="20 MiB"):
+        load_flows(b"x" * (MAX_BYTES + 1))
+
+
+def test_aws_alias_collision_fails_as_a_validation_error():
+    data = pd.DataFrame([row(srcaddr="10.0.0.2", dstaddr="192.0.2.2", start=1767225600, end=1767225660)])
+    with pytest.raises(FlowValidationError, match="conflict"):
+        validate_frame(data)
+
+
+def test_aws_negative_duration_is_not_clipped_to_zero():
+    good = "2 a eni 10.0.0.1 192.0.2.1 1 443 6 2 12 1767225600 1767225601 ACCEPT OK\n"
+    invalid = "2 a eni 10.0.0.1 192.0.2.1 2 443 6 2 12 1767225600 1767225590 ACCEPT OK\n"
+    result = load_flows((good + invalid).encode())
+    assert len(result.rejected) == 1
+    assert "invalid_duration" in result.rejected.iloc[0].validation_issues
