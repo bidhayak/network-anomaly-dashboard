@@ -43,7 +43,7 @@ with st.sidebar:
     st.link_button("View source on GitHub", "https://github.com/bidhayak/network-anomaly-dashboard")
 
 st.markdown("""<div class="hero"><span class="eyebrow">NETWORK OPERATIONS / RESEARCH LAB</span>
-<h1>Understand the unusual.</h1><p>Explore traffic patterns, investigate explainable alerts, and compare detectors on a genuinely held-out interval.</p>
+<h1>Understand the unusual.</h1><p>Explore traffic patterns, investigate explainable alerts, and compare detectors on a held-out interval.</p>
 <br><span class="research-chip">NETWORK TRAFFIC ANOMALY DASHBOARD</span></div>""", unsafe_allow_html=True)
 
 if source == "Upload flow log" and uploaded is None:
