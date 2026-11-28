@@ -7,7 +7,7 @@ from network_anomaly.schema import FlowValidationError, load_flows, validate_fra
 def row(**changes):
     return {"timestamp": "2026-01-01T00:00:00Z", "src_ip": "10.0.0.1", "dst_ip": "192.0.2.1",
             "src_port": 30000, "dst_port": 443, "protocol": "TCP", "bytes": 100, "packets": 2,
-            "action": "ACCEPT", **changes}
+            "action": "ACCEPT", "duration_seconds": 0, **changes}
 
 
 def test_canonical_roundtrip_and_timezone():
