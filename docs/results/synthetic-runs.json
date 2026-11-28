@@ -1,0 +1,2422 @@
+[
+  {
+    "seed": 42,
+    "drift": 0.0,
+    "manifest": {
+      "project_version": "0.1.0",
+      "provenance": "synthetic",
+      "validated_data_sha256": "a48ebd99cdf91087efbeb8587850348a6626b78d8a909bdf1693de6e1ddb271a",
+      "window_frequency": "5min",
+      "aggregation": "all flows attributed to their start-time window",
+      "partitions": {
+        "reference": {
+          "rows": 432,
+          "start": "2026-01-05T08:00:00+00:00",
+          "end": "2026-01-05T11:00:00+00:00"
+        },
+        "calibration": {
+          "rows": 216,
+          "start": "2026-01-05T11:00:00+00:00",
+          "end": "2026-01-05T12:30:00+00:00"
+        },
+        "test": {
+          "rows": 216,
+          "start": "2026-01-05T12:30:00+00:00",
+          "end": "2026-01-05T14:00:00+00:00"
+        }
+      },
+      "detector": {
+        "config": {
+          "target_fpr": 0.05,
+          "seed": 42,
+          "trees": 200,
+          "reject_count": 12,
+          "distinct_ports": 15,
+          "distinct_destinations": 15,
+          "large_transfer_bytes": 100000000
+        },
+        "features": [
+          "flow_count",
+          "total_bytes",
+          "total_packets",
+          "reject_count",
+          "reject_rate",
+          "unique_dst_ports",
+          "unique_dst_ips",
+          "bytes_per_flow",
+          "mean_duration"
+        ],
+        "log1p_features": [
+          "flow_count",
+          "total_bytes",
+          "total_packets",
+          "reject_count",
+          "unique_dst_ports",
+          "unique_dst_ips",
+          "bytes_per_flow",
+          "mean_duration"
+        ],
+        "thresholds": {
+          "statistical": 17.019149721191564,
+          "isolation": 0.6214495285298034
+        },
+        "reference_rows": 432,
+        "calibration_rows": 216,
+        "calibration_alert_rates": {
+          "statistical": 0.046296296296296294,
+          "isolation": 0.046296296296296294
+        },
+        "threshold_policy": "strict score > unlabeled calibration quantile; higher scores are more unusual",
+        "explanation_policy": "Rules are exact; baseline deviations are descriptive context, not causal Isolation Forest attributions."
+      },
+      "python": "3.11.9",
+      "packages": {
+        "numpy": "2.4.6",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.9.1",
+        "streamlit": "1.67.0",
+        "plotly": "6.9.0"
+      },
+      "label_policy": "labels used only for evaluation, never fitting or threshold calibration",
+      "bootstrap_resamples": 100
+    },
+    "evaluation": {
+      "test_rows": 216,
+      "labeled_rows": 216,
+      "unlabeled_rows": 0,
+      "methods": {
+        "rule": {
+          "name": "Fixed rules",
+          "alerts_per_1000_windows": 222.2222222222222,
+          "metrics": {
+            "true_positive": 42,
+            "false_positive": 6,
+            "true_negative": 168,
+            "false_negative": 0,
+            "precision": 0.875,
+            "recall": 1.0,
+            "f1": 0.9333333333333333,
+            "false_positive_rate": 0.034482758620689655,
+            "average_precision": 0.9166666666666667,
+            "roc_auc": 0.9885057471264368
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.7895237030411448,
+              "upper": 0.9504303278688524,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 1.0,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.882383745286971,
+              "upper": 0.9745852187028657,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.013756257822277847,
+              "upper": 0.06077777777777774,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.8524447970966813,
+              "upper": 0.967979766633565,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.9784322894756902,
+              "upper": 0.9958747846669341,
+              "valid_resamples": 100
+            }
+          }
+        },
+        "statistical": {
+          "name": "Robust statistics",
+          "alerts_per_1000_windows": 189.81481481481484,
+          "metrics": {
+            "true_positive": 36,
+            "false_positive": 5,
+            "true_negative": 169,
+            "false_negative": 6,
+            "precision": 0.8780487804878049,
+            "recall": 0.8571428571428571,
+            "f1": 0.8674698795180723,
+            "false_positive_rate": 0.028735632183908046,
+            "average_precision": 0.9466251962632443,
+            "roc_auc": 0.9795429666119322
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.7806306306306307,
+              "upper": 0.975,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 0.7760638297872341,
+              "upper": 0.9420588235294117,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.806959219858156,
+              "upper": 0.9333333333333333,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.005796309987901599,
+              "upper": 0.05529585798816565,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.9130442760783787,
+              "upper": 0.9846443269007207,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.9636135649016747,
+              "upper": 0.9953789369551475,
+              "valid_resamples": 100
+            }
+          }
+        },
+        "isolation": {
+          "name": "Isolation Forest",
+          "alerts_per_1000_windows": 180.55555555555554,
+          "metrics": {
+            "true_positive": 33,
+            "false_positive": 6,
+            "true_negative": 168,
+            "false_negative": 9,
+            "precision": 0.8461538461538461,
+            "recall": 0.7857142857142857,
+            "f1": 0.8148148148148148,
+            "false_positive_rate": 0.034482758620689655,
+            "average_precision": 0.9133518654648813,
+            "roc_auc": 0.9714012041598248
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.7556547619047619,
+              "upper": 0.9411764705882353,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 0.6898611111111111,
+              "upper": 0.8769886363636363,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.7515422077922078,
+              "upper": 0.8799242424242424,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.011657599455967357,
+              "upper": 0.05651493871297241,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.8766263057030984,
+              "upper": 0.9531714544218732,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.9558506508016312,
+              "upper": 0.9865870689098751,
+              "valid_resamples": 100
+            }
+          }
+        }
+      },
+      "interval_method": "95% percentile bootstrap resampling complete test time windows across all hosts",
+      "bootstrap_requested": 100,
+      "bootstrap_seed": 42,
+      "notes": [
+        "Undefined metrics are null, not zero.",
+        "Calibration budget is not a guaranteed false-positive rate under changing traffic.",
+        "Time-block intervals still assume test windows reasonably represent the target setting.",
+        "Synthetic labels describe simulated scenarios; they do not establish real attack detection."
+      ]
+    }
+  },
+  {
+    "seed": 42,
+    "drift": 2.0,
+    "manifest": {
+      "project_version": "0.1.0",
+      "provenance": "synthetic_with_drift",
+      "validated_data_sha256": "9081597d18f645ddd16f28c11520df6b709a4d46d717b9848dee8660f99163f9",
+      "window_frequency": "5min",
+      "aggregation": "all flows attributed to their start-time window",
+      "partitions": {
+        "reference": {
+          "rows": 432,
+          "start": "2026-01-05T08:00:00+00:00",
+          "end": "2026-01-05T11:00:00+00:00"
+        },
+        "calibration": {
+          "rows": 216,
+          "start": "2026-01-05T11:00:00+00:00",
+          "end": "2026-01-05T12:30:00+00:00"
+        },
+        "test": {
+          "rows": 216,
+          "start": "2026-01-05T12:30:00+00:00",
+          "end": "2026-01-05T14:00:00+00:00"
+        }
+      },
+      "detector": {
+        "config": {
+          "target_fpr": 0.05,
+          "seed": 42,
+          "trees": 200,
+          "reject_count": 12,
+          "distinct_ports": 15,
+          "distinct_destinations": 15,
+          "large_transfer_bytes": 100000000
+        },
+        "features": [
+          "flow_count",
+          "total_bytes",
+          "total_packets",
+          "reject_count",
+          "reject_rate",
+          "unique_dst_ports",
+          "unique_dst_ips",
+          "bytes_per_flow",
+          "mean_duration"
+        ],
+        "log1p_features": [
+          "flow_count",
+          "total_bytes",
+          "total_packets",
+          "reject_count",
+          "unique_dst_ports",
+          "unique_dst_ips",
+          "bytes_per_flow",
+          "mean_duration"
+        ],
+        "thresholds": {
+          "statistical": 17.019149721191564,
+          "isolation": 0.6214495285298034
+        },
+        "reference_rows": 432,
+        "calibration_rows": 216,
+        "calibration_alert_rates": {
+          "statistical": 0.046296296296296294,
+          "isolation": 0.046296296296296294
+        },
+        "threshold_policy": "strict score > unlabeled calibration quantile; higher scores are more unusual",
+        "explanation_policy": "Rules are exact; baseline deviations are descriptive context, not causal Isolation Forest attributions."
+      },
+      "python": "3.11.9",
+      "packages": {
+        "numpy": "2.4.6",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.9.1",
+        "streamlit": "1.67.0",
+        "plotly": "6.9.0"
+      },
+      "label_policy": "labels used only for evaluation, never fitting or threshold calibration",
+      "bootstrap_resamples": 100
+    },
+    "evaluation": {
+      "test_rows": 216,
+      "labeled_rows": 216,
+      "unlabeled_rows": 0,
+      "methods": {
+        "rule": {
+          "name": "Fixed rules",
+          "alerts_per_1000_windows": 222.2222222222222,
+          "metrics": {
+            "true_positive": 42,
+            "false_positive": 6,
+            "true_negative": 168,
+            "false_negative": 0,
+            "precision": 0.875,
+            "recall": 1.0,
+            "f1": 0.9333333333333333,
+            "false_positive_rate": 0.034482758620689655,
+            "average_precision": 0.9166666666666667,
+            "roc_auc": 0.9885057471264368
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.7895237030411448,
+              "upper": 0.9504303278688524,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 1.0,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.882383745286971,
+              "upper": 0.9745852187028657,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.013756257822277847,
+              "upper": 0.06077777777777774,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.8524447970966813,
+              "upper": 0.967979766633565,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.9784322894756902,
+              "upper": 0.9958747846669341,
+              "valid_resamples": 100
+            }
+          }
+        },
+        "statistical": {
+          "name": "Robust statistics",
+          "alerts_per_1000_windows": 189.81481481481484,
+          "metrics": {
+            "true_positive": 36,
+            "false_positive": 5,
+            "true_negative": 169,
+            "false_negative": 6,
+            "precision": 0.8780487804878049,
+            "recall": 0.8571428571428571,
+            "f1": 0.8674698795180723,
+            "false_positive_rate": 0.028735632183908046,
+            "average_precision": 0.9466251962632442,
+            "roc_auc": 0.9795429666119322
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.7806306306306307,
+              "upper": 0.975,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 0.7760638297872341,
+              "upper": 0.9420588235294117,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.806959219858156,
+              "upper": 0.9333333333333333,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.005796309987901599,
+              "upper": 0.05529585798816565,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.9130442760783787,
+              "upper": 0.9846443269007207,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.9636135649016747,
+              "upper": 0.9953789369551476,
+              "valid_resamples": 100
+            }
+          }
+        },
+        "isolation": {
+          "name": "Isolation Forest",
+          "alerts_per_1000_windows": 199.07407407407408,
+          "metrics": {
+            "true_positive": 33,
+            "false_positive": 10,
+            "true_negative": 164,
+            "false_negative": 9,
+            "precision": 0.7674418604651163,
+            "recall": 0.7857142857142857,
+            "f1": 0.7764705882352941,
+            "false_positive_rate": 0.05747126436781609,
+            "average_precision": 0.8806149266918872,
+            "roc_auc": 0.942391899288451
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.6703488372093023,
+              "upper": 0.8715277777777776,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 0.6898611111111111,
+              "upper": 0.8769886363636363,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.6953953488372093,
+              "upper": 0.8404772727272727,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.030940736478711164,
+              "upper": 0.07941380266075387,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.8429688711395417,
+              "upper": 0.9266818367717313,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.9089177225471085,
+              "upper": 0.9717768750856984,
+              "valid_resamples": 100
+            }
+          }
+        }
+      },
+      "interval_method": "95% percentile bootstrap resampling complete test time windows across all hosts",
+      "bootstrap_requested": 100,
+      "bootstrap_seed": 42,
+      "notes": [
+        "Undefined metrics are null, not zero.",
+        "Calibration budget is not a guaranteed false-positive rate under changing traffic.",
+        "Time-block intervals still assume test windows reasonably represent the target setting.",
+        "Synthetic labels describe simulated scenarios; they do not establish real attack detection."
+      ]
+    }
+  },
+  {
+    "seed": 43,
+    "drift": 0.0,
+    "manifest": {
+      "project_version": "0.1.0",
+      "provenance": "synthetic",
+      "validated_data_sha256": "717e7f56e3e31b44a701ddf81cb69a73a65a1af59336a50f0c8d742c909bff80",
+      "window_frequency": "5min",
+      "aggregation": "all flows attributed to their start-time window",
+      "partitions": {
+        "reference": {
+          "rows": 432,
+          "start": "2026-01-05T08:00:00+00:00",
+          "end": "2026-01-05T11:00:00+00:00"
+        },
+        "calibration": {
+          "rows": 216,
+          "start": "2026-01-05T11:00:00+00:00",
+          "end": "2026-01-05T12:30:00+00:00"
+        },
+        "test": {
+          "rows": 216,
+          "start": "2026-01-05T12:30:00+00:00",
+          "end": "2026-01-05T14:00:00+00:00"
+        }
+      },
+      "detector": {
+        "config": {
+          "target_fpr": 0.05,
+          "seed": 43,
+          "trees": 200,
+          "reject_count": 12,
+          "distinct_ports": 15,
+          "distinct_destinations": 15,
+          "large_transfer_bytes": 100000000
+        },
+        "features": [
+          "flow_count",
+          "total_bytes",
+          "total_packets",
+          "reject_count",
+          "reject_rate",
+          "unique_dst_ports",
+          "unique_dst_ips",
+          "bytes_per_flow",
+          "mean_duration"
+        ],
+        "log1p_features": [
+          "flow_count",
+          "total_bytes",
+          "total_packets",
+          "reject_count",
+          "unique_dst_ports",
+          "unique_dst_ips",
+          "bytes_per_flow",
+          "mean_duration"
+        ],
+        "thresholds": {
+          "statistical": 13.685115193011798,
+          "isolation": 0.5769721552009233
+        },
+        "reference_rows": 432,
+        "calibration_rows": 216,
+        "calibration_alert_rates": {
+          "statistical": 0.046296296296296294,
+          "isolation": 0.046296296296296294
+        },
+        "threshold_policy": "strict score > unlabeled calibration quantile; higher scores are more unusual",
+        "explanation_policy": "Rules are exact; baseline deviations are descriptive context, not causal Isolation Forest attributions."
+      },
+      "python": "3.11.9",
+      "packages": {
+        "numpy": "2.4.6",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.9.1",
+        "streamlit": "1.67.0",
+        "plotly": "6.9.0"
+      },
+      "label_policy": "labels used only for evaluation, never fitting or threshold calibration",
+      "bootstrap_resamples": 100
+    },
+    "evaluation": {
+      "test_rows": 216,
+      "labeled_rows": 216,
+      "unlabeled_rows": 0,
+      "methods": {
+        "rule": {
+          "name": "Fixed rules",
+          "alerts_per_1000_windows": 175.92592592592592,
+          "metrics": {
+            "true_positive": 36,
+            "false_positive": 2,
+            "true_negative": 178,
+            "false_negative": 0,
+            "precision": 0.9473684210526315,
+            "recall": 1.0,
+            "f1": 0.972972972972973,
+            "false_positive_rate": 0.011111111111111112,
+            "average_precision": 0.9546783625730995,
+            "roc_auc": 0.9952160493827161
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.8784065934065934,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 1.0,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.9352532171025322,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.0,
+              "upper": 0.025218531468531428,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.8915786016639907,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.9886439801007816,
+              "upper": 1.0,
+              "valid_resamples": 100
+            }
+          }
+        },
+        "statistical": {
+          "name": "Robust statistics",
+          "alerts_per_1000_windows": 157.40740740740742,
+          "metrics": {
+            "true_positive": 25,
+            "false_positive": 9,
+            "true_negative": 171,
+            "false_negative": 11,
+            "precision": 0.7352941176470589,
+            "recall": 0.6944444444444444,
+            "f1": 0.7142857142857143,
+            "false_positive_rate": 0.05,
+            "average_precision": 0.8813980853454538,
+            "roc_auc": 0.9592592592592593
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.567125,
+              "upper": 0.9200320512820512,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 0.5391522988505747,
+              "upper": 0.8388020833333333,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.5812023460410557,
+              "upper": 0.8394618395303325,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.016843501326259946,
+              "upper": 0.08555719142735713,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.7736937894524317,
+              "upper": 0.9550358853452313,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.9170585334852734,
+              "upper": 0.9854351446493987,
+              "valid_resamples": 100
+            }
+          }
+        },
+        "isolation": {
+          "name": "Isolation Forest",
+          "alerts_per_1000_windows": 166.66666666666666,
+          "metrics": {
+            "true_positive": 25,
+            "false_positive": 11,
+            "true_negative": 169,
+            "false_negative": 11,
+            "precision": 0.6944444444444444,
+            "recall": 0.6944444444444444,
+            "f1": 0.6944444444444444,
+            "false_positive_rate": 0.06111111111111111,
+            "average_precision": 0.8474743204056079,
+            "roc_auc": 0.9645061728395061
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.5333333333333333,
+              "upper": 0.8388020833333333,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 0.5391522988505747,
+              "upper": 0.8388020833333333,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.553544061302682,
+              "upper": 0.8173005565862709,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.03678617571059432,
+              "upper": 0.0876839007986549,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.7323699852722174,
+              "upper": 0.9416376287194911,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.9411412703379224,
+              "upper": 0.984839694369166,
+              "valid_resamples": 100
+            }
+          }
+        }
+      },
+      "interval_method": "95% percentile bootstrap resampling complete test time windows across all hosts",
+      "bootstrap_requested": 100,
+      "bootstrap_seed": 43,
+      "notes": [
+        "Undefined metrics are null, not zero.",
+        "Calibration budget is not a guaranteed false-positive rate under changing traffic.",
+        "Time-block intervals still assume test windows reasonably represent the target setting.",
+        "Synthetic labels describe simulated scenarios; they do not establish real attack detection."
+      ]
+    }
+  },
+  {
+    "seed": 43,
+    "drift": 2.0,
+    "manifest": {
+      "project_version": "0.1.0",
+      "provenance": "synthetic_with_drift",
+      "validated_data_sha256": "b11c3f4b42fc6e7c56ac769d0ac138e8b8738703cbbebf8de80d93a3019b8366",
+      "window_frequency": "5min",
+      "aggregation": "all flows attributed to their start-time window",
+      "partitions": {
+        "reference": {
+          "rows": 432,
+          "start": "2026-01-05T08:00:00+00:00",
+          "end": "2026-01-05T11:00:00+00:00"
+        },
+        "calibration": {
+          "rows": 216,
+          "start": "2026-01-05T11:00:00+00:00",
+          "end": "2026-01-05T12:30:00+00:00"
+        },
+        "test": {
+          "rows": 216,
+          "start": "2026-01-05T12:30:00+00:00",
+          "end": "2026-01-05T14:00:00+00:00"
+        }
+      },
+      "detector": {
+        "config": {
+          "target_fpr": 0.05,
+          "seed": 43,
+          "trees": 200,
+          "reject_count": 12,
+          "distinct_ports": 15,
+          "distinct_destinations": 15,
+          "large_transfer_bytes": 100000000
+        },
+        "features": [
+          "flow_count",
+          "total_bytes",
+          "total_packets",
+          "reject_count",
+          "reject_rate",
+          "unique_dst_ports",
+          "unique_dst_ips",
+          "bytes_per_flow",
+          "mean_duration"
+        ],
+        "log1p_features": [
+          "flow_count",
+          "total_bytes",
+          "total_packets",
+          "reject_count",
+          "unique_dst_ports",
+          "unique_dst_ips",
+          "bytes_per_flow",
+          "mean_duration"
+        ],
+        "thresholds": {
+          "statistical": 13.685115193011798,
+          "isolation": 0.5769721552009233
+        },
+        "reference_rows": 432,
+        "calibration_rows": 216,
+        "calibration_alert_rates": {
+          "statistical": 0.046296296296296294,
+          "isolation": 0.046296296296296294
+        },
+        "threshold_policy": "strict score > unlabeled calibration quantile; higher scores are more unusual",
+        "explanation_policy": "Rules are exact; baseline deviations are descriptive context, not causal Isolation Forest attributions."
+      },
+      "python": "3.11.9",
+      "packages": {
+        "numpy": "2.4.6",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.9.1",
+        "streamlit": "1.67.0",
+        "plotly": "6.9.0"
+      },
+      "label_policy": "labels used only for evaluation, never fitting or threshold calibration",
+      "bootstrap_resamples": 100
+    },
+    "evaluation": {
+      "test_rows": 216,
+      "labeled_rows": 216,
+      "unlabeled_rows": 0,
+      "methods": {
+        "rule": {
+          "name": "Fixed rules",
+          "alerts_per_1000_windows": 175.92592592592592,
+          "metrics": {
+            "true_positive": 36,
+            "false_positive": 2,
+            "true_negative": 178,
+            "false_negative": 0,
+            "precision": 0.9473684210526315,
+            "recall": 1.0,
+            "f1": 0.972972972972973,
+            "false_positive_rate": 0.011111111111111112,
+            "average_precision": 0.9546783625730995,
+            "roc_auc": 0.9952160493827161
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.8784065934065934,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 1.0,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.9352532171025322,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.0,
+              "upper": 0.025218531468531428,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.8915786016639907,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.9886439801007816,
+              "upper": 1.0,
+              "valid_resamples": 100
+            }
+          }
+        },
+        "statistical": {
+          "name": "Robust statistics",
+          "alerts_per_1000_windows": 157.40740740740742,
+          "metrics": {
+            "true_positive": 25,
+            "false_positive": 9,
+            "true_negative": 171,
+            "false_negative": 11,
+            "precision": 0.7352941176470589,
+            "recall": 0.6944444444444444,
+            "f1": 0.7142857142857143,
+            "false_positive_rate": 0.05,
+            "average_precision": 0.8813980853454538,
+            "roc_auc": 0.9592592592592593
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.567125,
+              "upper": 0.9200320512820512,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 0.5391522988505747,
+              "upper": 0.8388020833333333,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.5812023460410557,
+              "upper": 0.8394618395303325,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.016843501326259946,
+              "upper": 0.08555719142735713,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.7736937894524317,
+              "upper": 0.9550358853452313,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.9170585334852734,
+              "upper": 0.9854351446493986,
+              "valid_resamples": 100
+            }
+          }
+        },
+        "isolation": {
+          "name": "Isolation Forest",
+          "alerts_per_1000_windows": 217.59259259259258,
+          "metrics": {
+            "true_positive": 26,
+            "false_positive": 21,
+            "true_negative": 159,
+            "false_negative": 10,
+            "precision": 0.5531914893617021,
+            "recall": 0.7222222222222222,
+            "f1": 0.6265060240963856,
+            "false_positive_rate": 0.11666666666666667,
+            "average_precision": 0.7602452646404512,
+            "roc_auc": 0.923148148148148
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.3928409090909091,
+              "upper": 0.6924898261191268,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 0.5927586206896551,
+              "upper": 0.8485753676470588,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.4745236122618061,
+              "upper": 0.7567654639175256,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.09138826295679435,
+              "upper": 0.1464106292966684,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.6064534224257259,
+              "upper": 0.8853844554134135,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.88868277859266,
+              "upper": 0.9573795865279299,
+              "valid_resamples": 100
+            }
+          }
+        }
+      },
+      "interval_method": "95% percentile bootstrap resampling complete test time windows across all hosts",
+      "bootstrap_requested": 100,
+      "bootstrap_seed": 43,
+      "notes": [
+        "Undefined metrics are null, not zero.",
+        "Calibration budget is not a guaranteed false-positive rate under changing traffic.",
+        "Time-block intervals still assume test windows reasonably represent the target setting.",
+        "Synthetic labels describe simulated scenarios; they do not establish real attack detection."
+      ]
+    }
+  },
+  {
+    "seed": 44,
+    "drift": 0.0,
+    "manifest": {
+      "project_version": "0.1.0",
+      "provenance": "synthetic",
+      "validated_data_sha256": "d103436cf6c7f904604e2fa97c537dfb12cc269e28ddc1874c5d77512f3e69c5",
+      "window_frequency": "5min",
+      "aggregation": "all flows attributed to their start-time window",
+      "partitions": {
+        "reference": {
+          "rows": 432,
+          "start": "2026-01-05T08:00:00+00:00",
+          "end": "2026-01-05T11:00:00+00:00"
+        },
+        "calibration": {
+          "rows": 216,
+          "start": "2026-01-05T11:00:00+00:00",
+          "end": "2026-01-05T12:30:00+00:00"
+        },
+        "test": {
+          "rows": 216,
+          "start": "2026-01-05T12:30:00+00:00",
+          "end": "2026-01-05T14:00:00+00:00"
+        }
+      },
+      "detector": {
+        "config": {
+          "target_fpr": 0.05,
+          "seed": 44,
+          "trees": 200,
+          "reject_count": 12,
+          "distinct_ports": 15,
+          "distinct_destinations": 15,
+          "large_transfer_bytes": 100000000
+        },
+        "features": [
+          "flow_count",
+          "total_bytes",
+          "total_packets",
+          "reject_count",
+          "reject_rate",
+          "unique_dst_ports",
+          "unique_dst_ips",
+          "bytes_per_flow",
+          "mean_duration"
+        ],
+        "log1p_features": [
+          "flow_count",
+          "total_bytes",
+          "total_packets",
+          "reject_count",
+          "unique_dst_ports",
+          "unique_dst_ips",
+          "bytes_per_flow",
+          "mean_duration"
+        ],
+        "thresholds": {
+          "statistical": 15.170757038252587,
+          "isolation": 0.6150523022001038
+        },
+        "reference_rows": 432,
+        "calibration_rows": 216,
+        "calibration_alert_rates": {
+          "statistical": 0.046296296296296294,
+          "isolation": 0.046296296296296294
+        },
+        "threshold_policy": "strict score > unlabeled calibration quantile; higher scores are more unusual",
+        "explanation_policy": "Rules are exact; baseline deviations are descriptive context, not causal Isolation Forest attributions."
+      },
+      "python": "3.11.9",
+      "packages": {
+        "numpy": "2.4.6",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.9.1",
+        "streamlit": "1.67.0",
+        "plotly": "6.9.0"
+      },
+      "label_policy": "labels used only for evaluation, never fitting or threshold calibration",
+      "bootstrap_resamples": 100
+    },
+    "evaluation": {
+      "test_rows": 216,
+      "labeled_rows": 216,
+      "unlabeled_rows": 0,
+      "methods": {
+        "rule": {
+          "name": "Fixed rules",
+          "alerts_per_1000_windows": 212.96296296296296,
+          "metrics": {
+            "true_positive": 40,
+            "false_positive": 6,
+            "true_negative": 170,
+            "false_negative": 0,
+            "precision": 0.8695652173913043,
+            "recall": 1.0,
+            "f1": 0.9302325581395349,
+            "false_positive_rate": 0.03409090909090909,
+            "average_precision": 0.9119565217391306,
+            "roc_auc": 0.9884943181818182
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.780072463768116,
+              "upper": 0.9505813953488371,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 1.0,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.8764481707317073,
+              "upper": 0.9746621621621622,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.011725952937938626,
+              "upper": 0.060040347610179984,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.8458241723866724,
+              "upper": 0.969676629517055,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.9782481503850219,
+              "upper": 0.9962229173359659,
+              "valid_resamples": 100
+            }
+          }
+        },
+        "statistical": {
+          "name": "Robust statistics",
+          "alerts_per_1000_windows": 162.03703703703704,
+          "metrics": {
+            "true_positive": 24,
+            "false_positive": 11,
+            "true_negative": 165,
+            "false_negative": 16,
+            "precision": 0.6857142857142857,
+            "recall": 0.6,
+            "f1": 0.64,
+            "false_positive_rate": 0.0625,
+            "average_precision": 0.7864436485214995,
+            "roc_auc": 0.9176136363636365
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.5592497670083877,
+              "upper": 0.8310714285714286,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 0.48911347517730497,
+              "upper": 0.7325609756097561,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.546637608966376,
+              "upper": 0.7560680698611733,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.032017543859649125,
+              "upper": 0.08712312549329121,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.7230894065694976,
+              "upper": 0.864518809753776,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.8875226884560541,
+              "upper": 0.9463931797651309,
+              "valid_resamples": 100
+            }
+          }
+        },
+        "isolation": {
+          "name": "Isolation Forest",
+          "alerts_per_1000_windows": 148.14814814814815,
+          "metrics": {
+            "true_positive": 24,
+            "false_positive": 8,
+            "true_negative": 168,
+            "false_negative": 16,
+            "precision": 0.75,
+            "recall": 0.6,
+            "f1": 0.6666666666666666,
+            "false_positive_rate": 0.045454545454545456,
+            "average_precision": 0.710121466759271,
+            "roc_auc": 0.9261363636363636
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.625,
+              "upper": 0.8824242424242423,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 0.49046985815602834,
+              "upper": 0.7261931818181818,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.5592896174863388,
+              "upper": 0.7631578947368421,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.022598870056497175,
+              "upper": 0.0715068699984901,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.584060041517155,
+              "upper": 0.8506301758721977,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.903831204026326,
+              "upper": 0.9539372822299651,
+              "valid_resamples": 100
+            }
+          }
+        }
+      },
+      "interval_method": "95% percentile bootstrap resampling complete test time windows across all hosts",
+      "bootstrap_requested": 100,
+      "bootstrap_seed": 44,
+      "notes": [
+        "Undefined metrics are null, not zero.",
+        "Calibration budget is not a guaranteed false-positive rate under changing traffic.",
+        "Time-block intervals still assume test windows reasonably represent the target setting.",
+        "Synthetic labels describe simulated scenarios; they do not establish real attack detection."
+      ]
+    }
+  },
+  {
+    "seed": 44,
+    "drift": 2.0,
+    "manifest": {
+      "project_version": "0.1.0",
+      "provenance": "synthetic_with_drift",
+      "validated_data_sha256": "24caa992219a80859e550a1c50765f029e8399b0745eb91caaaf7c7bc1a01aa8",
+      "window_frequency": "5min",
+      "aggregation": "all flows attributed to their start-time window",
+      "partitions": {
+        "reference": {
+          "rows": 432,
+          "start": "2026-01-05T08:00:00+00:00",
+          "end": "2026-01-05T11:00:00+00:00"
+        },
+        "calibration": {
+          "rows": 216,
+          "start": "2026-01-05T11:00:00+00:00",
+          "end": "2026-01-05T12:30:00+00:00"
+        },
+        "test": {
+          "rows": 216,
+          "start": "2026-01-05T12:30:00+00:00",
+          "end": "2026-01-05T14:00:00+00:00"
+        }
+      },
+      "detector": {
+        "config": {
+          "target_fpr": 0.05,
+          "seed": 44,
+          "trees": 200,
+          "reject_count": 12,
+          "distinct_ports": 15,
+          "distinct_destinations": 15,
+          "large_transfer_bytes": 100000000
+        },
+        "features": [
+          "flow_count",
+          "total_bytes",
+          "total_packets",
+          "reject_count",
+          "reject_rate",
+          "unique_dst_ports",
+          "unique_dst_ips",
+          "bytes_per_flow",
+          "mean_duration"
+        ],
+        "log1p_features": [
+          "flow_count",
+          "total_bytes",
+          "total_packets",
+          "reject_count",
+          "unique_dst_ports",
+          "unique_dst_ips",
+          "bytes_per_flow",
+          "mean_duration"
+        ],
+        "thresholds": {
+          "statistical": 15.170757038252587,
+          "isolation": 0.6150523022001038
+        },
+        "reference_rows": 432,
+        "calibration_rows": 216,
+        "calibration_alert_rates": {
+          "statistical": 0.046296296296296294,
+          "isolation": 0.046296296296296294
+        },
+        "threshold_policy": "strict score > unlabeled calibration quantile; higher scores are more unusual",
+        "explanation_policy": "Rules are exact; baseline deviations are descriptive context, not causal Isolation Forest attributions."
+      },
+      "python": "3.11.9",
+      "packages": {
+        "numpy": "2.4.6",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.9.1",
+        "streamlit": "1.67.0",
+        "plotly": "6.9.0"
+      },
+      "label_policy": "labels used only for evaluation, never fitting or threshold calibration",
+      "bootstrap_resamples": 100
+    },
+    "evaluation": {
+      "test_rows": 216,
+      "labeled_rows": 216,
+      "unlabeled_rows": 0,
+      "methods": {
+        "rule": {
+          "name": "Fixed rules",
+          "alerts_per_1000_windows": 212.96296296296296,
+          "metrics": {
+            "true_positive": 40,
+            "false_positive": 6,
+            "true_negative": 170,
+            "false_negative": 0,
+            "precision": 0.8695652173913043,
+            "recall": 1.0,
+            "f1": 0.9302325581395349,
+            "false_positive_rate": 0.03409090909090909,
+            "average_precision": 0.9119565217391306,
+            "roc_auc": 0.9884943181818182
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.780072463768116,
+              "upper": 0.9505813953488371,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 1.0,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.8764481707317073,
+              "upper": 0.9746621621621622,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.011725952937938626,
+              "upper": 0.060040347610179984,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.8458241723866724,
+              "upper": 0.969676629517055,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.9782481503850219,
+              "upper": 0.9962229173359659,
+              "valid_resamples": 100
+            }
+          }
+        },
+        "statistical": {
+          "name": "Robust statistics",
+          "alerts_per_1000_windows": 162.03703703703704,
+          "metrics": {
+            "true_positive": 24,
+            "false_positive": 11,
+            "true_negative": 165,
+            "false_negative": 16,
+            "precision": 0.6857142857142857,
+            "recall": 0.6,
+            "f1": 0.64,
+            "false_positive_rate": 0.0625,
+            "average_precision": 0.7864436485214995,
+            "roc_auc": 0.9176136363636365
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.5592497670083877,
+              "upper": 0.8310714285714286,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 0.48911347517730497,
+              "upper": 0.7325609756097561,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.546637608966376,
+              "upper": 0.7560680698611733,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.032017543859649125,
+              "upper": 0.08712312549329121,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.7230894065694976,
+              "upper": 0.864518809753776,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.887522688456054,
+              "upper": 0.9463931797651309,
+              "valid_resamples": 100
+            }
+          }
+        },
+        "isolation": {
+          "name": "Isolation Forest",
+          "alerts_per_1000_windows": 157.40740740740742,
+          "metrics": {
+            "true_positive": 24,
+            "false_positive": 10,
+            "true_negative": 166,
+            "false_negative": 16,
+            "precision": 0.7058823529411765,
+            "recall": 0.6,
+            "f1": 0.6486486486486487,
+            "false_positive_rate": 0.056818181818181816,
+            "average_precision": 0.6503898659190196,
+            "roc_auc": 0.8740056818181818
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.5857653490328006,
+              "upper": 0.8310714285714286,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 0.49046985815602834,
+              "upper": 0.7261931818181818,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.5544092707744488,
+              "upper": 0.7534883720930231,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.025753295668549905,
+              "upper": 0.08385616630770669,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.5293231122658472,
+              "upper": 0.7869055734601536,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.8394932040540877,
+              "upper": 0.9128416004384763,
+              "valid_resamples": 100
+            }
+          }
+        }
+      },
+      "interval_method": "95% percentile bootstrap resampling complete test time windows across all hosts",
+      "bootstrap_requested": 100,
+      "bootstrap_seed": 44,
+      "notes": [
+        "Undefined metrics are null, not zero.",
+        "Calibration budget is not a guaranteed false-positive rate under changing traffic.",
+        "Time-block intervals still assume test windows reasonably represent the target setting.",
+        "Synthetic labels describe simulated scenarios; they do not establish real attack detection."
+      ]
+    }
+  },
+  {
+    "seed": 45,
+    "drift": 0.0,
+    "manifest": {
+      "project_version": "0.1.0",
+      "provenance": "synthetic",
+      "validated_data_sha256": "589b966523380e52a88a5aad50f99a6e130cf1d96050ae65ac6628f4e822397c",
+      "window_frequency": "5min",
+      "aggregation": "all flows attributed to their start-time window",
+      "partitions": {
+        "reference": {
+          "rows": 432,
+          "start": "2026-01-05T08:00:00+00:00",
+          "end": "2026-01-05T11:00:00+00:00"
+        },
+        "calibration": {
+          "rows": 216,
+          "start": "2026-01-05T11:00:00+00:00",
+          "end": "2026-01-05T12:30:00+00:00"
+        },
+        "test": {
+          "rows": 216,
+          "start": "2026-01-05T12:30:00+00:00",
+          "end": "2026-01-05T14:00:00+00:00"
+        }
+      },
+      "detector": {
+        "config": {
+          "target_fpr": 0.05,
+          "seed": 45,
+          "trees": 200,
+          "reject_count": 12,
+          "distinct_ports": 15,
+          "distinct_destinations": 15,
+          "large_transfer_bytes": 100000000
+        },
+        "features": [
+          "flow_count",
+          "total_bytes",
+          "total_packets",
+          "reject_count",
+          "reject_rate",
+          "unique_dst_ports",
+          "unique_dst_ips",
+          "bytes_per_flow",
+          "mean_duration"
+        ],
+        "log1p_features": [
+          "flow_count",
+          "total_bytes",
+          "total_packets",
+          "reject_count",
+          "unique_dst_ports",
+          "unique_dst_ips",
+          "bytes_per_flow",
+          "mean_duration"
+        ],
+        "thresholds": {
+          "statistical": 16.15776244935812,
+          "isolation": 0.5937119551523949
+        },
+        "reference_rows": 432,
+        "calibration_rows": 216,
+        "calibration_alert_rates": {
+          "statistical": 0.046296296296296294,
+          "isolation": 0.046296296296296294
+        },
+        "threshold_policy": "strict score > unlabeled calibration quantile; higher scores are more unusual",
+        "explanation_policy": "Rules are exact; baseline deviations are descriptive context, not causal Isolation Forest attributions."
+      },
+      "python": "3.11.9",
+      "packages": {
+        "numpy": "2.4.6",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.9.1",
+        "streamlit": "1.67.0",
+        "plotly": "6.9.0"
+      },
+      "label_policy": "labels used only for evaluation, never fitting or threshold calibration",
+      "bootstrap_resamples": 100
+    },
+    "evaluation": {
+      "test_rows": 216,
+      "labeled_rows": 216,
+      "unlabeled_rows": 0,
+      "methods": {
+        "rule": {
+          "name": "Fixed rules",
+          "alerts_per_1000_windows": 152.7777777777778,
+          "metrics": {
+            "true_positive": 30,
+            "false_positive": 3,
+            "true_negative": 183,
+            "false_negative": 0,
+            "precision": 0.9090909090909091,
+            "recall": 1.0,
+            "f1": 0.9523809523809523,
+            "false_positive_rate": 0.016129032258064516,
+            "average_precision": 0.9484848484848485,
+            "roc_auc": 0.9954301075268818
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.8358870967741936,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 1.0,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.9106060606060605,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.0,
+              "upper": 0.03270224518888097,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.9145607165012406,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.9915902559385686,
+              "upper": 1.0,
+              "valid_resamples": 100
+            }
+          }
+        },
+        "statistical": {
+          "name": "Robust statistics",
+          "alerts_per_1000_windows": 120.37037037037037,
+          "metrics": {
+            "true_positive": 22,
+            "false_positive": 4,
+            "true_negative": 182,
+            "false_negative": 8,
+            "precision": 0.8461538461538461,
+            "recall": 0.7333333333333333,
+            "f1": 0.7857142857142857,
+            "false_positive_rate": 0.021505376344086023,
+            "average_precision": 0.8447913557031204,
+            "roc_auc": 0.9471326164874553
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.770241935483871,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 0.6370689655172413,
+              "upper": 0.897222222222222,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.7045248868778281,
+              "upper": 0.9208710801393727,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.0,
+              "upper": 0.039442487145305655,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.7758462896244753,
+              "upper": 0.9442879070105933,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.9148301016603997,
+              "upper": 0.9862824052267057,
+              "valid_resamples": 100
+            }
+          }
+        },
+        "isolation": {
+          "name": "Isolation Forest",
+          "alerts_per_1000_windows": 162.03703703703704,
+          "metrics": {
+            "true_positive": 22,
+            "false_positive": 13,
+            "true_negative": 173,
+            "false_negative": 8,
+            "precision": 0.6285714285714286,
+            "recall": 0.7333333333333333,
+            "f1": 0.676923076923077,
+            "false_positive_rate": 0.06989247311827956,
+            "average_precision": 0.7271119495034379,
+            "roc_auc": 0.9564516129032258
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.5568426724137931,
+              "upper": 0.7753787878787878,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 0.6370689655172413,
+              "upper": 0.897222222222222,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.6167132867132867,
+              "upper": 0.8008831794460055,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.02888507862161258,
+              "upper": 0.10345037453183517,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.6371354668848547,
+              "upper": 0.8809756821842584,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.9359277621476552,
+              "upper": 0.9817864383870241,
+              "valid_resamples": 100
+            }
+          }
+        }
+      },
+      "interval_method": "95% percentile bootstrap resampling complete test time windows across all hosts",
+      "bootstrap_requested": 100,
+      "bootstrap_seed": 45,
+      "notes": [
+        "Undefined metrics are null, not zero.",
+        "Calibration budget is not a guaranteed false-positive rate under changing traffic.",
+        "Time-block intervals still assume test windows reasonably represent the target setting.",
+        "Synthetic labels describe simulated scenarios; they do not establish real attack detection."
+      ]
+    }
+  },
+  {
+    "seed": 45,
+    "drift": 2.0,
+    "manifest": {
+      "project_version": "0.1.0",
+      "provenance": "synthetic_with_drift",
+      "validated_data_sha256": "c7387a7093c62466380aeea533f4da39fbdd0bdcda7f7032d1c4fb9ef33a64c8",
+      "window_frequency": "5min",
+      "aggregation": "all flows attributed to their start-time window",
+      "partitions": {
+        "reference": {
+          "rows": 432,
+          "start": "2026-01-05T08:00:00+00:00",
+          "end": "2026-01-05T11:00:00+00:00"
+        },
+        "calibration": {
+          "rows": 216,
+          "start": "2026-01-05T11:00:00+00:00",
+          "end": "2026-01-05T12:30:00+00:00"
+        },
+        "test": {
+          "rows": 216,
+          "start": "2026-01-05T12:30:00+00:00",
+          "end": "2026-01-05T14:00:00+00:00"
+        }
+      },
+      "detector": {
+        "config": {
+          "target_fpr": 0.05,
+          "seed": 45,
+          "trees": 200,
+          "reject_count": 12,
+          "distinct_ports": 15,
+          "distinct_destinations": 15,
+          "large_transfer_bytes": 100000000
+        },
+        "features": [
+          "flow_count",
+          "total_bytes",
+          "total_packets",
+          "reject_count",
+          "reject_rate",
+          "unique_dst_ports",
+          "unique_dst_ips",
+          "bytes_per_flow",
+          "mean_duration"
+        ],
+        "log1p_features": [
+          "flow_count",
+          "total_bytes",
+          "total_packets",
+          "reject_count",
+          "unique_dst_ports",
+          "unique_dst_ips",
+          "bytes_per_flow",
+          "mean_duration"
+        ],
+        "thresholds": {
+          "statistical": 16.15776244935812,
+          "isolation": 0.5937119551523949
+        },
+        "reference_rows": 432,
+        "calibration_rows": 216,
+        "calibration_alert_rates": {
+          "statistical": 0.046296296296296294,
+          "isolation": 0.046296296296296294
+        },
+        "threshold_policy": "strict score > unlabeled calibration quantile; higher scores are more unusual",
+        "explanation_policy": "Rules are exact; baseline deviations are descriptive context, not causal Isolation Forest attributions."
+      },
+      "python": "3.11.9",
+      "packages": {
+        "numpy": "2.4.6",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.9.1",
+        "streamlit": "1.67.0",
+        "plotly": "6.9.0"
+      },
+      "label_policy": "labels used only for evaluation, never fitting or threshold calibration",
+      "bootstrap_resamples": 100
+    },
+    "evaluation": {
+      "test_rows": 216,
+      "labeled_rows": 216,
+      "unlabeled_rows": 0,
+      "methods": {
+        "rule": {
+          "name": "Fixed rules",
+          "alerts_per_1000_windows": 152.7777777777778,
+          "metrics": {
+            "true_positive": 30,
+            "false_positive": 3,
+            "true_negative": 183,
+            "false_negative": 0,
+            "precision": 0.9090909090909091,
+            "recall": 1.0,
+            "f1": 0.9523809523809523,
+            "false_positive_rate": 0.016129032258064516,
+            "average_precision": 0.9484848484848485,
+            "roc_auc": 0.9954301075268818
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.8358870967741936,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 1.0,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.9106060606060605,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.0,
+              "upper": 0.03270224518888097,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.9145607165012406,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.9915902559385686,
+              "upper": 1.0,
+              "valid_resamples": 100
+            }
+          }
+        },
+        "statistical": {
+          "name": "Robust statistics",
+          "alerts_per_1000_windows": 120.37037037037037,
+          "metrics": {
+            "true_positive": 22,
+            "false_positive": 4,
+            "true_negative": 182,
+            "false_negative": 8,
+            "precision": 0.8461538461538461,
+            "recall": 0.7333333333333333,
+            "f1": 0.7857142857142857,
+            "false_positive_rate": 0.021505376344086023,
+            "average_precision": 0.8447913557031204,
+            "roc_auc": 0.9471326164874552
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.770241935483871,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 0.6370689655172413,
+              "upper": 0.897222222222222,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.7045248868778281,
+              "upper": 0.9208710801393727,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.0,
+              "upper": 0.039442487145305655,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.7758462896244753,
+              "upper": 0.9442879070105933,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.9148301016603998,
+              "upper": 0.9862824052267056,
+              "valid_resamples": 100
+            }
+          }
+        },
+        "isolation": {
+          "name": "Isolation Forest",
+          "alerts_per_1000_windows": 157.40740740740742,
+          "metrics": {
+            "true_positive": 22,
+            "false_positive": 12,
+            "true_negative": 174,
+            "false_negative": 8,
+            "precision": 0.6470588235294118,
+            "recall": 0.7333333333333333,
+            "f1": 0.6875,
+            "false_positive_rate": 0.06451612903225806,
+            "average_precision": 0.7075849893760671,
+            "roc_auc": 0.9209677419354839
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.5675824175824176,
+              "upper": 0.7795454545454544,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 0.6370689655172413,
+              "upper": 0.897222222222222,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.630990099009901,
+              "upper": 0.7837729954876778,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.03132124352331606,
+              "upper": 0.0981067355666429,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.6339803893985693,
+              "upper": 0.8442913299907469,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.8957697773719661,
+              "upper": 0.9670088519421138,
+              "valid_resamples": 100
+            }
+          }
+        }
+      },
+      "interval_method": "95% percentile bootstrap resampling complete test time windows across all hosts",
+      "bootstrap_requested": 100,
+      "bootstrap_seed": 45,
+      "notes": [
+        "Undefined metrics are null, not zero.",
+        "Calibration budget is not a guaranteed false-positive rate under changing traffic.",
+        "Time-block intervals still assume test windows reasonably represent the target setting.",
+        "Synthetic labels describe simulated scenarios; they do not establish real attack detection."
+      ]
+    }
+  },
+  {
+    "seed": 46,
+    "drift": 0.0,
+    "manifest": {
+      "project_version": "0.1.0",
+      "provenance": "synthetic",
+      "validated_data_sha256": "9b0686e26939c1761bdbbe56d912ddf2211f1a74e904c1fea5fab76f84b1b330",
+      "window_frequency": "5min",
+      "aggregation": "all flows attributed to their start-time window",
+      "partitions": {
+        "reference": {
+          "rows": 432,
+          "start": "2026-01-05T08:00:00+00:00",
+          "end": "2026-01-05T11:00:00+00:00"
+        },
+        "calibration": {
+          "rows": 216,
+          "start": "2026-01-05T11:00:00+00:00",
+          "end": "2026-01-05T12:30:00+00:00"
+        },
+        "test": {
+          "rows": 216,
+          "start": "2026-01-05T12:30:00+00:00",
+          "end": "2026-01-05T14:00:00+00:00"
+        }
+      },
+      "detector": {
+        "config": {
+          "target_fpr": 0.05,
+          "seed": 46,
+          "trees": 200,
+          "reject_count": 12,
+          "distinct_ports": 15,
+          "distinct_destinations": 15,
+          "large_transfer_bytes": 100000000
+        },
+        "features": [
+          "flow_count",
+          "total_bytes",
+          "total_packets",
+          "reject_count",
+          "reject_rate",
+          "unique_dst_ports",
+          "unique_dst_ips",
+          "bytes_per_flow",
+          "mean_duration"
+        ],
+        "log1p_features": [
+          "flow_count",
+          "total_bytes",
+          "total_packets",
+          "reject_count",
+          "unique_dst_ports",
+          "unique_dst_ips",
+          "bytes_per_flow",
+          "mean_duration"
+        ],
+        "thresholds": {
+          "statistical": 15.94207997040184,
+          "isolation": 0.6202882444678148
+        },
+        "reference_rows": 432,
+        "calibration_rows": 216,
+        "calibration_alert_rates": {
+          "statistical": 0.046296296296296294,
+          "isolation": 0.046296296296296294
+        },
+        "threshold_policy": "strict score > unlabeled calibration quantile; higher scores are more unusual",
+        "explanation_policy": "Rules are exact; baseline deviations are descriptive context, not causal Isolation Forest attributions."
+      },
+      "python": "3.11.9",
+      "packages": {
+        "numpy": "2.4.6",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.9.1",
+        "streamlit": "1.67.0",
+        "plotly": "6.9.0"
+      },
+      "label_policy": "labels used only for evaluation, never fitting or threshold calibration",
+      "bootstrap_resamples": 100
+    },
+    "evaluation": {
+      "test_rows": 216,
+      "labeled_rows": 216,
+      "unlabeled_rows": 0,
+      "methods": {
+        "rule": {
+          "name": "Fixed rules",
+          "alerts_per_1000_windows": 162.03703703703704,
+          "metrics": {
+            "true_positive": 32,
+            "false_positive": 3,
+            "true_negative": 181,
+            "false_negative": 0,
+            "precision": 0.9142857142857143,
+            "recall": 1.0,
+            "f1": 0.9552238805970149,
+            "false_positive_rate": 0.016304347826086956,
+            "average_precision": 0.9357142857142857,
+            "roc_auc": 0.9938858695652174
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.8026388888888889,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 1.0,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.8905128205128205,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.0,
+              "upper": 0.03507417102966838,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.8522395833333334,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.986550925925926,
+              "upper": 1.0,
+              "valid_resamples": 100
+            }
+          }
+        },
+        "statistical": {
+          "name": "Robust statistics",
+          "alerts_per_1000_windows": 120.37037037037037,
+          "metrics": {
+            "true_positive": 24,
+            "false_positive": 2,
+            "true_negative": 182,
+            "false_negative": 8,
+            "precision": 0.9230769230769231,
+            "recall": 0.75,
+            "f1": 0.8275862068965517,
+            "false_positive_rate": 0.010869565217391304,
+            "average_precision": 0.8755718101766722,
+            "roc_auc": 0.9558423913043479
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.7205314009661835,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 0.6110576923076922,
+              "upper": 0.8611111111111112,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.6856286266924565,
+              "upper": 0.9083994232155731,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.0,
+              "upper": 0.03759499136442135,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.7875999346054813,
+              "upper": 0.9403906788786657,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.9196578372057553,
+              "upper": 0.9799768518518518,
+              "valid_resamples": 100
+            }
+          }
+        },
+        "isolation": {
+          "name": "Isolation Forest",
+          "alerts_per_1000_windows": 152.7777777777778,
+          "metrics": {
+            "true_positive": 24,
+            "false_positive": 9,
+            "true_negative": 175,
+            "false_negative": 8,
+            "precision": 0.7272727272727273,
+            "recall": 0.75,
+            "f1": 0.7384615384615385,
+            "false_positive_rate": 0.04891304347826087,
+            "average_precision": 0.7612694796663908,
+            "roc_auc": 0.9524456521739131
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.532035595105673,
+              "upper": 0.9032258064516129,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 0.6083823529411765,
+              "upper": 0.8888888888888888,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.5927586206896551,
+              "upper": 0.8468629961587708,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.016662551313312138,
+              "upper": 0.0797872340425532,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.5972137775920209,
+              "upper": 0.9202831260578549,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.9219193824935547,
+              "upper": 0.9749475577377501,
+              "valid_resamples": 100
+            }
+          }
+        }
+      },
+      "interval_method": "95% percentile bootstrap resampling complete test time windows across all hosts",
+      "bootstrap_requested": 100,
+      "bootstrap_seed": 46,
+      "notes": [
+        "Undefined metrics are null, not zero.",
+        "Calibration budget is not a guaranteed false-positive rate under changing traffic.",
+        "Time-block intervals still assume test windows reasonably represent the target setting.",
+        "Synthetic labels describe simulated scenarios; they do not establish real attack detection."
+      ]
+    }
+  },
+  {
+    "seed": 46,
+    "drift": 2.0,
+    "manifest": {
+      "project_version": "0.1.0",
+      "provenance": "synthetic_with_drift",
+      "validated_data_sha256": "330a2641b40ef5497d927bf18f0bfab7f9e4aaac5a5efa2f685d214ab22f0588",
+      "window_frequency": "5min",
+      "aggregation": "all flows attributed to their start-time window",
+      "partitions": {
+        "reference": {
+          "rows": 432,
+          "start": "2026-01-05T08:00:00+00:00",
+          "end": "2026-01-05T11:00:00+00:00"
+        },
+        "calibration": {
+          "rows": 216,
+          "start": "2026-01-05T11:00:00+00:00",
+          "end": "2026-01-05T12:30:00+00:00"
+        },
+        "test": {
+          "rows": 216,
+          "start": "2026-01-05T12:30:00+00:00",
+          "end": "2026-01-05T14:00:00+00:00"
+        }
+      },
+      "detector": {
+        "config": {
+          "target_fpr": 0.05,
+          "seed": 46,
+          "trees": 200,
+          "reject_count": 12,
+          "distinct_ports": 15,
+          "distinct_destinations": 15,
+          "large_transfer_bytes": 100000000
+        },
+        "features": [
+          "flow_count",
+          "total_bytes",
+          "total_packets",
+          "reject_count",
+          "reject_rate",
+          "unique_dst_ports",
+          "unique_dst_ips",
+          "bytes_per_flow",
+          "mean_duration"
+        ],
+        "log1p_features": [
+          "flow_count",
+          "total_bytes",
+          "total_packets",
+          "reject_count",
+          "unique_dst_ports",
+          "unique_dst_ips",
+          "bytes_per_flow",
+          "mean_duration"
+        ],
+        "thresholds": {
+          "statistical": 15.94207997040184,
+          "isolation": 0.6202882444678148
+        },
+        "reference_rows": 432,
+        "calibration_rows": 216,
+        "calibration_alert_rates": {
+          "statistical": 0.046296296296296294,
+          "isolation": 0.046296296296296294
+        },
+        "threshold_policy": "strict score > unlabeled calibration quantile; higher scores are more unusual",
+        "explanation_policy": "Rules are exact; baseline deviations are descriptive context, not causal Isolation Forest attributions."
+      },
+      "python": "3.11.9",
+      "packages": {
+        "numpy": "2.4.6",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.9.1",
+        "streamlit": "1.67.0",
+        "plotly": "6.9.0"
+      },
+      "label_policy": "labels used only for evaluation, never fitting or threshold calibration",
+      "bootstrap_resamples": 100
+    },
+    "evaluation": {
+      "test_rows": 216,
+      "labeled_rows": 216,
+      "unlabeled_rows": 0,
+      "methods": {
+        "rule": {
+          "name": "Fixed rules",
+          "alerts_per_1000_windows": 162.03703703703704,
+          "metrics": {
+            "true_positive": 32,
+            "false_positive": 3,
+            "true_negative": 181,
+            "false_negative": 0,
+            "precision": 0.9142857142857143,
+            "recall": 1.0,
+            "f1": 0.9552238805970149,
+            "false_positive_rate": 0.016304347826086956,
+            "average_precision": 0.9357142857142857,
+            "roc_auc": 0.9938858695652174
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.8026388888888889,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 1.0,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.8905128205128205,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.0,
+              "upper": 0.03507417102966838,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.8522395833333334,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.986550925925926,
+              "upper": 1.0,
+              "valid_resamples": 100
+            }
+          }
+        },
+        "statistical": {
+          "name": "Robust statistics",
+          "alerts_per_1000_windows": 120.37037037037037,
+          "metrics": {
+            "true_positive": 24,
+            "false_positive": 2,
+            "true_negative": 182,
+            "false_negative": 8,
+            "precision": 0.9230769230769231,
+            "recall": 0.75,
+            "f1": 0.8275862068965517,
+            "false_positive_rate": 0.010869565217391304,
+            "average_precision": 0.8755718101766722,
+            "roc_auc": 0.9558423913043479
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.7205314009661835,
+              "upper": 1.0,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 0.6110576923076922,
+              "upper": 0.8611111111111112,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.6856286266924565,
+              "upper": 0.9083994232155731,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.0,
+              "upper": 0.03759499136442135,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.7875999346054813,
+              "upper": 0.9403906788786657,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.9196578372057553,
+              "upper": 0.9799768518518519,
+              "valid_resamples": 100
+            }
+          }
+        },
+        "isolation": {
+          "name": "Isolation Forest",
+          "alerts_per_1000_windows": 162.03703703703704,
+          "metrics": {
+            "true_positive": 24,
+            "false_positive": 11,
+            "true_negative": 173,
+            "false_negative": 8,
+            "precision": 0.6857142857142857,
+            "recall": 0.75,
+            "f1": 0.7164179104477612,
+            "false_positive_rate": 0.059782608695652176,
+            "average_precision": 0.7402891936304521,
+            "roc_auc": 0.9069293478260869
+          },
+          "intervals": {
+            "precision": {
+              "lower": 0.51484375,
+              "upper": 0.88578431372549,
+              "valid_resamples": 100
+            },
+            "recall": {
+              "lower": 0.6083823529411765,
+              "upper": 0.8888888888888888,
+              "valid_resamples": 100
+            },
+            "f1": {
+              "lower": 0.5875423728813559,
+              "upper": 0.8373375060182956,
+              "valid_resamples": 100
+            },
+            "false_positive_rate": {
+              "lower": 0.016520676463444257,
+              "upper": 0.10734205745811738,
+              "valid_resamples": 100
+            },
+            "average_precision": {
+              "lower": 0.5739919250079732,
+              "upper": 0.8929400356272855,
+              "valid_resamples": 100
+            },
+            "roc_auc": {
+              "lower": 0.8507574802246933,
+              "upper": 0.9546974480399895,
+              "valid_resamples": 100
+            }
+          }
+        }
+      },
+      "interval_method": "95% percentile bootstrap resampling complete test time windows across all hosts",
+      "bootstrap_requested": 100,
+      "bootstrap_seed": 46,
+      "notes": [
+        "Undefined metrics are null, not zero.",
+        "Calibration budget is not a guaranteed false-positive rate under changing traffic.",
+        "Time-block intervals still assume test windows reasonably represent the target setting.",
+        "Synthetic labels describe simulated scenarios; they do not establish real attack detection."
+      ]
+    }
+  }
+]
