@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Cite the software and underlying datasets separately when using this research prototype."
+type: software
+title: "Network Traffic Anomaly Dashboard"
+version: 0.1.0
+authors:
+  - family-names: Baral
+    given-names: Bidhayak
+repository-code: "https://github.com/bidhayak/network-anomaly-dashboard"
+url: "https://github.com/bidhayak/network-anomaly-dashboard"
