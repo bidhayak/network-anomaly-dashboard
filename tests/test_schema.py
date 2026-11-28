@@ -53,3 +53,8 @@ def test_aws_skipped_records_are_reported():
 def test_bad_files_fail_clearly(raw):
     with pytest.raises(FlowValidationError):
         load_flows(raw)
+
+
+def test_duplicate_csv_headers_are_rejected_before_pandas_mangles_them():
+    with pytest.raises(FlowValidationError, match="unique"):
+        load_flows(b"timestamp,bytes,bytes\n2026-01-01,1,2\n")

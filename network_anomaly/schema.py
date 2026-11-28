@@ -1,6 +1,7 @@
 """Bounded, explicit validation for canonical CSV and AWS VPC flow logs."""
 
 from dataclasses import dataclass
+import csv
 import io
 import ipaddress
 
@@ -55,6 +56,11 @@ def load_flows(raw: bytes, source_format="auto") -> ValidatedFlows:
         raise FlowValidationError("The input is empty or contains binary data.")
     detected = "canonical" if "," in first_line else "aws"
     selected = detected if source_format == "auto" else source_format
+    header = next(csv.reader([first_line])) if selected == "canonical" else first_line.split()
+    if selected == "canonical" or "srcaddr" in header:
+        normalized_header = [name.strip().lower() for name in header]
+        if len(set(normalized_header)) != len(normalized_header):
+            raise FlowValidationError("Column names must be unique after normalization.")
     try:
         if selected == "aws":
             has_header = "srcaddr" in first_line.split()
@@ -63,7 +69,7 @@ def load_flows(raw: bytes, source_format="auto") -> ValidatedFlows:
                                nrows=MAX_ROWS + 1)
         else:
             data = pd.read_csv(io.StringIO(text), dtype=str, keep_default_na=False, nrows=MAX_ROWS + 1)
-    except (pd.errors.ParserError, pd.errors.EmptyDataError) as error:
+    except (pd.errors.ParserError, pd.errors.EmptyDataError, ValueError) as error:
         raise FlowValidationError(f"Could not parse the {selected} table: {error}") from error
     if data.empty or len(data) > MAX_ROWS:
         raise FlowValidationError("Provide between 1 and 100,000 flow rows.")

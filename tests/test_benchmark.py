@@ -21,7 +21,7 @@ def test_benchmark_tracks_distinct_protocol_and_is_reproducible():
     first, manifest = run_benchmark(train, test, seeds=(42,), trees=10)
     second, _ = run_benchmark(train, test, seeds=(42,), trees=10)
     assert first == second
-    assert manifest["reference_rows"] if "reference_rows" in manifest else first[0]["reference_rows"] == 60
+    assert first[0]["reference_rows"] == 60
     assert "semi-supervised" in manifest["training_labels_used"]
 
 
