@@ -8,7 +8,7 @@
 
 ## Protocol
 
-Aggregate flows into complete five-minute windows per source IP. Keep all source hosts from a timestamp in the same temporal partition: first 50% reference, next 25% calibration, final 25% test. Fit all learned transformations only on reference data. Use the calibration scores, without labels, to select statistical and Isolation Forest thresholds. Test labels are reserved for reporting. Source/destination IP values, labels, and scenario names are never model features.
+Aggregate flows into fixed five-minute windows per source IP. Keep all source hosts from a timestamp in the same temporal partition: first 50% reference, next 25% calibration, final 25% test. Fit all learned transformations only on reference data. Use the calibration scores, without labels, to select statistical and Isolation Forest thresholds. Test labels are reserved for reporting. Source/destination IP values, labels, and scenario names are never model features. Capture-boundary buckets can be partial; the tool does not infer missing traffic.
 
 Report precision, recall, F1, false-positive rate, alerts per 1,000 windows, average precision, and ROC-AUC where defined. Include temporal-block bootstrap intervals rather than treating simultaneous host windows as independent. Record seeds, hashes, partitions, versions, thresholds, and feature names.
 

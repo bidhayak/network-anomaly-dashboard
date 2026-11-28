@@ -11,6 +11,9 @@ data/private/
 data/external/
 outputs/
 *.log
+!examples/aws_vpc_flow.log
+.coverage
+htmlcov/
 *.sqlite3
 .DS_Store
 Thumbs.db

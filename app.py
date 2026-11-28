@@ -141,7 +141,15 @@ with investigate:
 with evaluation:
     st.subheader("Measure detection, not just alert volume")
     if result.evaluation["labeled_rows"]:
-        st.dataframe(metric_table(result.evaluation), hide_index=True, width="stretch")
+        table = metric_table(result.evaluation)
+        metrics_to_show = ["method", "precision", "recall", "f1", "false_positive_rate", "average_precision"]
+        names = {"method": "Detector", "precision": "Precision", "recall": "Recall", "f1": "F1",
+                 "false_positive_rate": "False-positive rate", "average_precision": "Average precision"}
+        st.dataframe(table[metrics_to_show], hide_index=True, width="stretch",
+                     column_config={key: st.column_config.NumberColumn(label, format="%.3f")
+                                    for key, label in names.items() if key != "method"} | {"method": "Detector"})
+        with st.expander("Confusion counts and full metrics"):
+            st.dataframe(table, hide_index=True, width="stretch")
         st.caption("Blank metrics are undefined. Average precision summarizes the precision–recall ranking; scores are not attack probabilities.")
         labels = scored[scored.label.notna()]
         if labels.label.nunique() == 2:

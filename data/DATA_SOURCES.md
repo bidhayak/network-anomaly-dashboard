@@ -29,6 +29,6 @@ The benchmark is a **separate, flow-level, known-normal training experiment**. I
 
 1. N. Moustafa and J. Slay. *UNSW-NB15: a comprehensive data set for network intrusion detection systems*. MilCIS, 2015. [DOI](https://doi.org/10.1109/MilCIS.2015.7348942).
 2. N. Moustafa and J. Slay. *The evaluation of Network Anomaly Detection Systems: Statistical analysis of the UNSW-NB15 data set and the comparison with the KDD99 data set*. Information Security Journal, 2016. [Publisher](https://www.tandfonline.com/doi/full/10.1080/19393555.2015.1125974).
-3. N. Moustafa et al. *Novel geometric area analysis technique for anomaly detection using trapezoidal area estimation on large-scale networks*. IEEE Transactions on Big Data. [Publisher](https://ieeexplore.ieee.org/document/7948716).
+3. N. Moustafa et al. *Novel geometric area analysis technique for anomaly detection using trapezoidal area estimation on large-scale networks*. IEEE Transactions on Big Data. [Publisher](https://ieeexplore.ieee.org/abstract/document/7948715).
 4. N. Moustafa et al. *Big data analytics for intrusion detection system: statistical decision-making using finite dirichlet mixture models*. Data Analytics and Decision Support for Cybersecurity, 2017. [Publisher](https://link.springer.com/chapter/10.1007/978-3-319-59439-2_5).
 5. M. Sarhan, S. Layeghy, N. Moustafa, and M. Portmann. *NetFlow Datasets for Machine Learning-Based Network Intrusion Detection Systems*. [Preprint](https://arxiv.org/abs/2011.09144).

@@ -1,0 +1,4 @@
+version account-id interface-id srcaddr dstaddr srcport dstport protocol packets bytes start end action log-status
+2 000000000000 eni-simulated 10.0.1.1 192.0.2.1 30001 443 6 8 7200 1767600000 1767600010 ACCEPT OK
+2 000000000000 eni-simulated 10.0.1.2 192.0.2.2 30002 22 6 2 120 1767600300 1767600301 REJECT OK
+2 000000000000 eni-simulated - - - - - - - 1767600600 1767600900 - SKIPDATA
